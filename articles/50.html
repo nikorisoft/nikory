@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>Life Status Point is Loyalty Status Parameter - nikory</title>
+    <base href="..">
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;family=Roboto+Mono:ital,wght@0,100..700;1,100..700&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="./css/nikori26.css">
+    <link rel="stylesheet" href="./css/a11y-light.css">
+    <link rel="stylesheet" href="./css/asciidoc.css">
+    <meta property="og:description" content="JALの忠誠度パラメータに関する今更な考察">
+    <meta property="og:image" content="https://nikori.jp/nikory/resources/tbs/thumbnail-50.jpg">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="nikory (nikorisoft blog)">
+    <meta property="og:title" content="Life Status Point is Loyalty Status Parameter - nikory">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://nikori.jp/nikory/articles/50.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 text-base font-sans flex flex-col min-h-screen selection:bg-theme-600 selection:text-gray-50 transition-colors duration-200">
+    <header class="bg-theme-600 dark:bg-theme-700 text-white py-1 px-4 shadow-sm flex items-center">
+      <div class="max-w-6xl mx-auto flex w-full justify-between items-baseline">
+        <h1 class="text-2xl font-bold leading-none"><a href="/">nikori.jp</a></h1>
+        <nav>
+          <ul class="flex space-x-4 text-sm font-medium">
+            <li><a href="../index.html">Articles Index</a></li>
+            <li><a href="./articles/50.html">Latest Article</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-grow py-4 px-4">
+      <article class="max-w-6xl mx-auto">
+        <header class="mb-3 border-b border-gray-200 dark:border-gray-800 pb-2 flex flex-col md:flex-row justify-between md:items-end">
+          <h2 class="text-3xl font-bold mb-2">Life Status Point is Loyalty Status Parameter</h2>
+          <div class="text-xs text-gray-500 dark:text-gray-400 flex space-x-3 pb-1 justify-end"><span>
+              <time>2026/12/03</time></span><span>by<a class="ml-1" href="https://github.com/nikorisoft" target="_blank">nikorisoft</a></span></div>
+        </header>
+        <div class="contents converted"><div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>このエントリは、<a href="https://adventar.org/calendars/13197">FederatedでAgenticなぴょこりんクラスタ Advent Calendar 2026</a>のために書かれたものです。</p>
+</div>
+<div class="paragraph">
+<p>さて、今年も始めていきましょう。2026年はアドベントカレンダー以外の記事として、驚くべきことに<a href="./articles/49.html">一つ</a>書いています。目標を書いただけですが。</p>
+</div>
+<div class="paragraph">
+<p>目標についてはまだ全然達成できていないものもあるので、12月にラストスパートをかけるという意味でも、振り返りは後の記事にしておきたいと思います。</p>
+</div>
+<div class="paragraph">
+<p>今回は、このblogのリニューアルと、Life Status Pointの話です。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_blogのリニューアル">blogのリニューアル</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="./articles/34.html">2年ほど前にシステムを新しくしたという記事</a>を書きましたが、単に静的コンテンツを生成するだけにしては構成がだいぶ複雑でした。旅行ログを追加する処理などを後付けした結果、1年ぶりに更新する際に自分で戸惑うことが多かったのも課題でした。
+そこで今回は、なるべくシンプルな構成にしつつ、従来のデータはそのまま生かせる形でシステムを更新しました。このシステム自体を公開しているわけではないので、読んでいる方には大半が関係ないことかと思います。</p>
+</div>
+<div class="paragraph">
+<p>更新点は以下の通りです。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Vue 3 + Vite(Vite-SSG)から、テンプレートエンジン(Pug)をそのまま使ったHTML出力</p>
+</li>
+<li>
+<p>Pico CSSからTailwind 4ベースの自前(AIを使った)デザインへの変更</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>一つ目は、VueのテンプレートとしてPugを利用していたものを、そのままPugからHTMLとして出力すればいいじゃないかという単純なものです。静的なものですので、Vueを使うまでもなかったというひどくシンプルな気づきです。</p>
+</div>
+<div class="paragraph">
+<p>二つ目は、最近の (というほど最近でもないので周回遅れではありますが) 流行に乗って、デザインのベースだけドキュメントとして書いておき、実際のHTML(CSS)はAIに出力させるというものです。これによってデザインを統一しつつ柔軟な調整もできますし、必要最低限の内容にできるので自分でも把握しやすくなります。いや、生成されたCSS(Tailwindのクラス)を本当に理解しているのかというとアレですが。そして、素のCSSではなくTailwind CSSを使うことにしました。どちらが本当に良いのかはいろいろ議論があるところではありますけどね。</p>
+</div>
+<div class="paragraph">
+<p>このような構成によって作られたのが現在のこのページとなっております。
+そして、案の定と言いますか、AI生成によるページが増えたことも相まって、自分がページを作り直してからしばらくして、今まで使っていたCSSフレームワークである<a href="https://picocss.com/docs/maintenance">Pico CSSがメンテナンスを終了するというアナウンス</a>を出しました。リニューアルしたタイミングが良かったとも言えますが、身勝手ながら寂しさを感じてしまうところでもあります。</p>
+</div>
+<div class="paragraph">
+<p>以上がblogのリニューアルの経緯でして、今年のアドベントカレンダー記事の前書きのようなものでした。AIを使っているというただそれだけでAgenticと言えるのではないでしょうか。言えないですね。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_life_status_point">Life Status Point</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>では、今回の本論です。導入から2年くらい経ってしまいましたが、今回はJALの新たな忠誠度の指標であるところのLSPについて検討していきたいと思います。FOPとは異なり、LSPは一年ごとのものではなく、ずっと累積していくタイプのポイントです。しかも、飛行機に乗る以外の方法でも獲得できます。つまり、近年一般的になりつつあるように、航空会社が飛行機以外の分野にも手を広げ、それらのサービスの利用を促すための手段の一つでもあります。併せて、JGCへの入会基準もLSPをベースにすることで、一年間の超短期的な修行でJGCに入ることを困難にする目的もあるように思われます。これは、2027年にANAがSFCの制度を改定することと合わせて考えても、(年会費はあるにせよ)恒久的なステータス付与が航空会社あるいはアライアンスのサービスを圧迫しているということにもよるのでしょう。</p>
+</div>
+<div class="paragraph">
+<p>とはいえ、ルールが変わったのであれば、利用者としてはそれに最適化していくということが、いわゆる経済合理性というものでありますし、資本主義の本質と言えるでしょう。今回は、このLSPを効率よく獲得するにはどうしたらよいかを考えていきたいと思います。</p>
+</div>
+<div class="paragraph">
+<p>LSPの獲得手段は、JALのページによれば、下記の通りです。(2026/11/05現在)</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>JALグループ国内線</p>
+</li>
+<li>
+<p>JAL国際線</p>
+</li>
+<li>
+<p>JALビジネスアビエーションチャーター</p>
+</li>
+<li>
+<p>JALカード</p>
+<div class="ulist">
+<ul>
+<li>
+<p>一般カード</p>
+</li>
+<li>
+<p>海外発行</p>
+</li>
+<li>
+<p>Luxury Card</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>JAL Pay</p>
+<div class="ulist">
+<ul>
+<li>
+<p>利用</p>
+</li>
+<li>
+<p>両替</p>
+</li>
+<li>
+<p>JALカードチャージ</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>JAL住宅ローン</p>
+</li>
+<li>
+<p>JALの資産運用</p>
+</li>
+<li>
+<p>JAL e旅計画</p>
+</li>
+<li>
+<p>JAL NEOBANK</p>
+</li>
+<li>
+<p>トラリピ</p>
+</li>
+<li>
+<p>JAL Mall</p>
+</li>
+<li>
+<p>JAL 機内販売</p>
+</li>
+<li>
+<p>JALマイレージパーク</p>
+</li>
+<li>
+<p>ジャルパック</p>
+</li>
+<li>
+<p>JAL ABC</p>
+</li>
+<li>
+<p>JAL MaaS</p>
+</li>
+<li>
+<p>JAL Wellness &amp; Travel</p>
+</li>
+<li>
+<p>JALでKariteco</p>
+</li>
+<li>
+<p>Utilities</p>
+<div class="ulist">
+<ul>
+<li>
+<p>JALでんき</p>
+</li>
+<li>
+<p>JAL光</p>
+</li>
+<li>
+<p>JALモバイル</p>
+</li>
+<li>
+<p>JALウォーター</p>
+</li>
+<li>
+<p>JALガス</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>え、これ全部検討するの・・・？</p>
+</div>
+<div class="sect2">
+<h3 id="_国内線">国内線</h3>
+<div class="paragraph">
+<p>まずは簡単な国内線から。このルールはシンプルです。一回の搭乗で5ポイントです。乗り継ぎの場合は2回分(10ポイント)になります。</p>
+</div>
+<div class="paragraph">
+<p>このことから、国内線では単純に安い路線に乗ればよいことになります。那覇便のような例を除いて、基本的に距離が短いほうが安く、時間効率も良くなります。また、当然安いほうがいいので、ファーストやクラスJより普通席がよいことになります。</p>
+</div>
+<div class="paragraph">
+<p>ここがFOPとの大きな違いです。(ただし、FOPで搭乗回数カウントのほうを利用する場合には、ほぼ同じルールとなります)</p>
+</div>
+<div class="paragraph">
+<p>では、これによる効率を簡単に見ていきましょう。まずはHND発の場合です。新幹線や他社との競争が激しい路線、距離が短い路線を中心に見ていきましょう。</p>
+</div>
+<div class="paragraph">
+<p>11/5時点で、12月～1月の間で最安値だった運賃です。セールなどがあれば、もっと安くなるかと思います。</p>
+</div>
+<table class="tableblock frame-none grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">区間</th>
+<th class="tableblock halign-right valign-top">金額 (JPY)</th>
+<th class="tableblock halign-right valign-top">効率 (JPY/LSP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-沖縄(OKA)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">15,340</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3,068</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-新千歳(CTS)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">15,080</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3,016</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-伊丹(ITM)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">12,910</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2,582</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-小松(KMQ)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">12,680</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2,536</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-山形(GAJ)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">10,590</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2,118</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">伊丹(ITM)-但馬(TJH)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">10,350</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2,070</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">那覇(OKA)-宮古(MMY)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">7,170</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1,434</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">那覇(OKA)-石垣(ISG)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">7,500</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1,500</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">那覇(OKA)-久米島(UEO)</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6,730</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>1,346</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>という感じでした。那覇～宮古・石垣あたりが効率よさそうだなあと思っていましたが、久米島のほうがよかったというのは驚きですね。まあ、石垣などと同じように738が飛んでいるからですかね。</p>
+</div>
+<div class="paragraph">
+<p>表では効率を書いていますが、単に5で割った値ですので、値段が安いものほど効率がよいのは自明ですね。一時期話題になったMMY-TRAは10,000円弱で、そこまで効率は良くないようです。修行トラフィックでインフラを圧迫しないためにも、MMYやISG程度にしておくのがよいでしょう。</p>
+</div>
+<div class="paragraph">
+<p>逆に高いとどのくらいになるんでしょうか。現時点でHND-OKAの年末の最高値を見ると、12/29の51,530円だったので、10,306 JPY/LSPということになるようです。</p>
+</div>
+<div class="paragraph">
+<p>結論としては、1,300～10,000 JPY/LSPあたりのレンジで、3,000あたりが妥当なラインとみるのがよいでしょう。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_国際線">国際線</h3>
+<div class="paragraph">
+<p>国際線は回数ではなく距離(区間マイル)で決まります。しかも運賃クラスは関係ないので、マイル加算対象の一番安いエコノミークラスが一番効率がよいということになります。1,000区間マイルで5ポイントというのが加算の基準ですが、マイルは累積して計算されるので、5ポイント未満の端数も有効とみなして計算していきます。</p>
+</div>
+<div class="paragraph">
+<p>国際線の運賃は正直どれが安いのかよくわからないので、11月22日時点の比較として、2か月後の1月で一番安かった運賃をサンプルに見ていくことにしましょう。なお、クアラルンプール(運賃クラスO)と台北・シドニー(運賃クラスZ)はタイムセールだったようです。</p>
+</div>
+<table class="tableblock frame-none grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">区間</th>
+<th class="tableblock halign-center valign-top">クラス</th>
+<th class="tableblock halign-right valign-top">金額 (JPY)</th>
+<th class="tableblock halign-right valign-top">LSP効率 (JPY/LSP)</th>
+<th class="tableblock halign-right valign-top">FOP効率 (JPY/FOP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">成田(NRT)-台北(TPE)</p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock">Z</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">72,500</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">5,451</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">60.5</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">成田(NRT)-クアラルンプール(KUL)</p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock">O</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">130,420</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>3,899</strong></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">43.3</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">成田(NRT)-バンコク(BKK)</p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock">Q</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">156,620</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">5,459</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">60.7</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-シンガポール(SIN)</p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock">Q</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">158,890</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4,800</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">53.4</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">羽田(HND)-シドニー(SYD)</p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock">V+Z</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">275,500</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">5,665</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">44.2</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>ということで、国際線ではタイムセールまで使っても4,000弱 JPY/LSPあたりが限界で、5,000あたりが妥当という感じでしょうか。タイムセールのKULがLSP・FOPともに一番効率がよかったのは面白いですが、他方、SYDはLSP効率では振るわないものの、FOP効率はそれに近いというのはなかなか面白い結果だと思います。</p>
+</div>
+<div class="sect3">
+<h4 id="_東京以外出発のパターン">東京以外出発のパターン</h4>
+<div class="paragraph">
+<p>次に、国内線と組み合わせたチケットを考えてみます。一度東京を経由する経路になります。獲得できるLSPには、国内線分として10ポイントが加算されます。今回は、一番効率のよかったKULの例を見てみることにします。なお、すべて運賃クラスはOでした。</p>
+</div>
+<div class="paragraph">
+<p>調べた結果は、下記のような感じとなりました。</p>
+</div>
+<table class="tableblock frame-none grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">区間</th>
+<th class="tableblock halign-right valign-top">金額 (JPY)</th>
+<th class="tableblock halign-right valign-top">LSP効率 (JPY/LSP)</th>
+<th class="tableblock halign-left valign-top">備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">OKA-NRT-KUL</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">147,680</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3,399</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OKA-NRTはJetstar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">FUK-NRT-KUL</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">147,420</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3,392</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FUK-NRTはJetstar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">CTS-NRT-KUL</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">148,260</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3,412</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CTS-NRTはJetstar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">ITM-HND/NRT-KUL</p></th>
+<td class="tableblock halign-right valign-top"><p class="tableblock">132,130</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock"><strong>3,041</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HND-NRTの地上移動含む</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>ITMが一番いいという結果ですね。というか、ITM以外はことごとく国内線にJetstar利用 (JALのコードシェア) が出てきますね・・・まあ、NRTに直接行けるという観点と、羽田から成田の往復は意外とお金がかかることを考えると、実はITMにその費用を加えても、あまり効率が変わらないという結果になりそうです。</p>
+</div>
+<div class="paragraph">
+<p>このように、国内線と組み合わせることでだいぶ効率は良くなりますが、国内線並みにはなりません。FOP効率で言えば、ほとんど値段の変わらないOKAなどはすごく良いのですが、LSPの観点からはただの時間の無駄ということになってしまいます。</p>
+</div>
+<div class="paragraph">
+<p>これらを踏まえると、国際線エコノミーでいえば、3,000～5,000円/LSPくらいが効率のよいラインとみなせるでしょうか。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_日本以外出発のパターン">日本以外出発のパターン</h4>
+<div class="paragraph">
+<p>え？海外発券？Future workということで・・・</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_ビジネスアビエーションチャーター">JAL ビジネスアビエーションチャーター</h3>
+<div class="paragraph">
+<p>チャーター機です。検討するまでもなく、無理感がありますが。
+こちらは、距離などによらず一回当たりの利用で固定のLSPが入るようです。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>日本発着海外: 100 LSP, 20,000 FOP</p>
+</li>
+<li>
+<p>国内便: 25 LSP, 5,000 FOP</p>
+</li>
+<li>
+<p>海外地域便: 50 LSP, 10,000 FOP</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>なお、同乗した人数で割ることになるので、一人でチャーターして乗るのが一番効率が良いことになります。</p>
+</div>
+<div class="paragraph">
+<p>正直、値段はわかりませんが、<a href="https://www.jalba.co.jp/charter/plan.html">記載のプラン例</a>の最安値を使って計算だけしてみますと、
+- 国内便: HND→AKJ往復: 310万円, 124,000円/LSP
+- 日本発着海外: TYO→SEL往復: 80,000 USD, 128,000円/LSP (160円で計算)</p>
+</div>
+<div class="paragraph">
+<p>だいたい12万円/LSPという計算になりました。そりゃそうですね。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jalカード">JALカード</h3>
+<div class="paragraph">
+<p>一般カードについては、2,000マイル獲得するごとに5 LSPとなります。マイルの計算には端数処理があるので、現実には同じにはならないと思いますが、ここでは単純に決済総額に対する割合で獲得するものとして計算します。</p>
+</div>
+<div class="paragraph">
+<p>決済でどれだけマイルが手に入るかは、カードの種類と加入しているオプションサービスによって異なります。ここでは、ゴールドカード以上、あるいは通常カードでショッピングマイル・プレミアムに加入している場合の100円=1マイルを使うことにします(いわゆる1%)。すると、40,000円/LSPになります。なお、カード特約店(JAL航空券など)ではさらに2倍になったりするので効率は上がりますが、いったんここでは省略します。</p>
+</div>
+<div class="paragraph">
+<p>なお、JAL Luxury Cardというものもあります。マイル還元率は1.25%なのですが、なぜかLSPの基準も2,500マイルごとに5 LSPと1.25倍になっているので、効率は一般カードと変わりません(さらに上のJAL Luxury Card Limitedは1.50%還元なので、効率は1.2倍よくなります)。ただし、1,000万円で75 LSPという条件も追加であるため、効率としては30,769円/LSPということになるでしょうか。</p>
+</div>
+<div class="paragraph">
+<p>まあ、意外とこのあたりのカードも大したことないという感じでしょうか。ここまでくると、そんなの気にしない人たちが入るような気もしないでもないですが。</p>
+</div>
+<div class="sect3">
+<h4 id="_海外発行カード">海外発行カード</h4>
+<div class="paragraph">
+<p>JAL USA CARDなどのことですが、こちらは1,500マイルで5 LSPらしいです。USA CARDの例でいえば、プレミアムリワードでは1 USDで1マイルなので、300 USD/LSPとなります。1 USD=160円で換算すると48,000円/LSPと、まあ大して変わらないですね。円高になると円換算での効率は良くなりますが、それはそれで換算率に調整が入りそうです。</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_pay">JAL Pay</h3>
+<div class="paragraph">
+<p>さて、計算が面倒なJAL Payです。</p>
+</div>
+<div class="paragraph">
+<p>400マイルで1ポイントです。基本マイル積算が対象で、国内決済では0.5%、外貨決済では1.2%なので、80,000円/LSP(国内)もしくは33,333円/LSP(外貨)ということになります。</p>
+</div>
+<div class="sect3">
+<h4 id="_両替">両替</h4>
+<div class="paragraph">
+<p>もう一つは両替(外貨→円)です。300マイルで1ポイント、マイル積算率は1,000円で5マイル(0.2%)なので、150,000円/LSPということになります。</p>
+</div>
+<div class="paragraph">
+<p>・・・ところで、これ、円→外貨→円を繰り返していくとどうなるんですかね？両替のたびに手数料分だけ減っていきますが、その間に何回かできるはずです。150,000円を1.5%の両替手数料で計算しますと、11回往復した場合、単純計算で (0.985)^22 になるはずです。そうするとおよそ107,569円、すなわち42,431円で10ポイントくらい手に入る計算になりますね。これだけお金を溶かして国内線1往復分、しかも代わりに何も得るものはないということなので、これはやめたほうがいいでしょう。しかも、実際のJAL Payの両替手数料はこんなものじゃなさそうなので、ますますやめたほうがよいと思われます。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jalカードチャージ">JALカードチャージ</h4>
+<div class="paragraph">
+<p>月あたり4万円のチャージと1回以上のGoogle Pay/Apple Pay経由の利用で、1ポイントが手に入ります。1ポイント以上は手に入らないのですが、毎月入る可能性があるのはよいことですね。利用すれば、別途マイル積算にともなうLSPも手に入ります。ということで、40,000円/LSPです。</p>
+</div>
+<div class="paragraph">
+<p>JALカードからチャージしたうえで円貨決済すれば、26,666円/LSPと、JALカードだけよりもよい効率となるわけですね。</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_住宅ローン">JAL 住宅ローン</h3>
+<div class="paragraph">
+<p>融資実行で20 LSPだそうです。最低1,000万円の借入が対象のようなので、50万円/LSPという計算になります。嘘ですね。ちゃんと考えるなら、利子分で20 LSPと考えるべきなんでしょうが、年数などでいろいろ変わるでしょうから、なんともいえないですね。まあでも、2倍になることはないでしょうから、数十万円/LSPなんですかね。</p>
+</div>
+<div class="paragraph">
+<p>つまり、チャーター機のほうが効率が良いというわけですね。(前提を見失った人の発言)</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jalの資産運用">JALの資産運用</h3>
+<div class="paragraph">
+<p>口座開設で1 LSPです。一回しかできませんし、少ないので、まあこれをやる気があるなら手に入ってラッキーというところでしょう。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_e旅計画">JAL e旅計画</h3>
+<div class="paragraph">
+<p>30万円以上の積み立てで1 LSPです。しかも5%のボーナスがついてe JALポイントとして使えます。つまり、実質マイナス円の効率となります。</p>
+</div>
+<div class="paragraph">
+<p>・・・まあ、30万円 / LSPとしておきましょう。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_neobank">JAL NEOBANK</h3>
+<div class="paragraph">
+<p>口座にお金を入れるだけでLSPが手に入るわけで、しかも利子がつくので、こちらこそ実質マイナス円の効率となります。まあ、そのお金を別の方法で運用した場合と比較した損失や、インフレの影響などを考えると、正確ではないのですが。</p>
+</div>
+<div class="paragraph">
+<p>最低条件としては、外貨普通預金に1万円相当額を入れていると毎月のマイル加算の基準を満たすことができ、マイル数に関係なく、加算の対象となった月に対して、6か月に1回、2 LSPが入ります。</p>
+</div>
+<div class="paragraph">
+<p>効率という観点では非常に表記が難しいですが、1万円を預け入れておくことで(為替変動を考えなければ)1年あたり4 LSPが手に入ることになります。</p>
+</div>
+<div class="paragraph">
+<p>加えて、円普通預金に100万円以上預けることで、6か月ごとに1 LSPが入ります。そうすると、101万円で年間6 LSPということにもなります。</p>
+</div>
+<div class="sect3">
+<h4 id="_jal_neobankプレミアム">JAL NEOBANKプレミアム</h4>
+<div class="paragraph">
+<p>さらに、年会費5,500円のJAL NEOBANKプレミアムに加入することで、加算されるLSPを増やすことができます。円貨普通預金に対し6か月ごとに+2 LSP、外貨普通預金に対し6か月ごとに+4 LSP、加えて6か月ごとに+1 LSPを得ることができます。</p>
+</div>
+<div class="paragraph">
+<p>すなわち、円貨と外貨の普通預金で条件を満たしていれば、5,500円で14 LSP、すなわち392円/LSPという驚異的な数値を達成することができます。どんなに頑張っても14 LSP以上は手に入らないわけですが。</p>
+</div>
+<div class="paragraph">
+<p>やっと国内線の効率を超えるものがでてきた感じですね。</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_トラリピ">トラリピ</h3>
+<div class="paragraph">
+<p>これも資産運用じゃないかと思ったのですが、今回改めて説明を読むと、どっちかというと最近アニメで再度話題のFXに近いアレですね・・・400マイル分の積算で1 LSPなんですが、マイルがたまる条件が正直よくわかりませんでした。</p>
+</div>
+<div class="paragraph">
+<p>100万円の証拠金を預けて、1つでも運用していると毎日5マイルということなので、100万円(なくなってるかもしれないけど)で、少なくとも80日で1 LSPということになります。これに加えて取引量でマイルが加わるようですが、よくわかりませんでした。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_mall_jal_機内販売">JAL Mall, JAL 機内販売</h3>
+<div class="paragraph">
+<p>100マイルで1 LSPです。</p>
+</div>
+<div class="paragraph">
+<p>いずれも100円で1マイルのようなので、10,000円/LSPということになり、まあまあですね。買いたいものがあるならば、ですが。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jalマイレージパーク">JALマイレージパーク</h3>
+<div class="paragraph">
+<p>100マイルで1 LSPです。わかりやすいですね。</p>
+</div>
+<div class="paragraph">
+<p>ただ、わかりにくいのは、各ショップでマイルの積算率が変わること、そして条件がそれぞれにある(対象外の商品があったり、一回の決済や一定の期間内で最大マイル数があったり)ことです。また、マイルはたまるけどLSPの対象外というショップもあるので、かなり難解なことになっています。</p>
+</div>
+<div class="paragraph">
+<p>効率がよいということで話題になったものとしては、<a href="https://partner.jal.co.jp/shop/?tp=10592">My Wine Club</a>があります。これはキャンペーン (11/30に終了なので、この記事が載る際には終わっていると思います) で100円につき4マイルなので、上限規定などはありません。ここで500万円とかのワインを購入すると、それだけでThree Star(=JGC)を達成することができてしまうというのが話題の理由です。</p>
+</div>
+<div class="paragraph">
+<p>ということで、標準的には1倍(100円=1マイル、ただしこれを下回るものもある)なので、10,000円/LSPが標準。上記のような4倍になれば2,500円/LSPというところでしょうか。</p>
+</div>
+<div class="paragraph">
+<p>ワインで一発JGCというのが話題になりましたが、国内線で真面目に修行したほうがお得ですよという結論ですね。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ジャルパック">ジャルパック</h3>
+<div class="paragraph">
+<p>ツアー1回で3 LSP(国内)、10 LSP(海外)です。</p>
+</div>
+<div class="paragraph">
+<p>通常のパッケージツアーに加えて、JALダイナミックパッケージも対象なので、うまく活用するとよさそうな気もします。セール中の価格は条件を含めてあてにはなりませんが、それでも10,000円/LSPくらいでしょうか。これに加えて航空機の利用によるポイントは別途入るので、国内で言えば10 LSP (国内線往復) を13 LSPにできるわけで、ホテルを含めた値段との兼ね合いで選ぶのはありだと思えます。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_abc">JAL ABC</h3>
+<div class="paragraph">
+<p>空港宅配サービスや手荷物預かりサービスを提供しているJAL ABCを利用した場合です。</p>
+</div>
+<div class="paragraph">
+<p>いろいろありますが、ここでは宅配サービスを対象に考えます。200マイルで1 LSP入るようです。宅配サービスでは、国際線に限り、往復でJALカード会員であれば1個あたり200マイル、つまり1 LSPです。</p>
+</div>
+<div class="paragraph">
+<p>あとは宅配料金がどれくらいかかるかですが、場合によりけりです。関東圏から成田空港であれば、だいたい5,000円前後/LSPと考えるのがよいでしょう。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_maas">JAL MaaS</h3>
+<div class="paragraph">
+<p>こちらは400マイルで1 LSPです。1マイルがどれくらいに相当するかはモノによりそうですが、たとえば、身近なゆいレールの乗り放題(カフェつき)券では、800円で40マイルでした。石垣空港と離島ターミナルのバス(東運輸のほう)の往復券は1,000円で50マイル、つまり20円で1マイルでした。したがって、8,000円/LSPということになります。</p>
+</div>
+<div class="paragraph">
+<p>とはいえ、最初に例に挙げたこれらはむしろマイル還元率のよいほうで、ほかには100円＝1マイルや200円＝1マイルのものもあるようです。結局、8,000円/LSPというのは効率としてかなりよいほうに思えます。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jal_wellness_travel">JAL Wellness &amp; Travel</h3>
+<div class="paragraph">
+<p>1か月に1ポイントです。月額550円なので、550円/LSPです。</p>
+</div>
+<div class="paragraph">
+<p>あれ、完全に無視していましたが、かなり効率が良いですね。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_jalでんき光karitecoモバイルウォーターガス">JALでんき・光・Kariteco・モバイル・ウォーター・ガス</h3>
+<div class="paragraph">
+<p>このあたりのインフラ系は、基本的に月1 LSPです。ですので、毎月の利用料金がLSPの効率ということになります。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>でんき: 北陸電力エリアの基本料金が302.5円(10A)/月なので、これが最安値でしょう。電気を全く使わなければ最高効率です。</p>
+</li>
+<li>
+<p>光: マンションの1Gプランが4,070円で最安値のようです。</p>
+</li>
+<li>
+<p>Kariteco: 3,880円/月で固定のようです。</p>
+</li>
+<li>
+<p>モバイル: IIJmioのデータSIM 2GBが440円/月で最安値ですね。ahamoだと3,135円/月(2026年12月から)になります。両方契約で1,787 JPY/LSPですね。</p>
+</li>
+<li>
+<p>ウォーター: 2,380円/月のウォーターサーバーが最安値のようです。</p>
+</li>
+<li>
+<p>ガス: 東京ガス・中部・関西が736円で最安値のようです。これもガスを全く使わなければ最高効率です。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>この中で言えば、JALモバイル powered by IIJmioが一番LSP効率がよいでしょうか。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_life_status_pointのまとめ">Life Status Pointのまとめ</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>以上を表にまとめてみましょう。意味のある表にするのが難しいですが。</p>
+</div>
+<div class="paragraph">
+<p>なお、サービス名は適当に省略しています。目安の効率には、無理せず多少効率を考えて利用した場合の効率を、最高効率には理論上、もしくは上記で調べた範囲で最もよいと考えられる効率を書いています。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">サービス名</th>
+<th class="tableblock halign-left valign-top">目安効率 (JPY/LSP)</th>
+<th class="tableblock halign-left valign-top">最高効率 (JPY/LSP)</th>
+<th class="tableblock halign-left valign-top">LSP上限</th>
+<th class="tableblock halign-left valign-top">備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL航空券 (国内線)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,000～5,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,346</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL航空券 (国際線)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4,000～6,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,041</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">最高効率は国内線と組み合わせた場合</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALチャーター</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">120,000～</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">120,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">効率は推定値</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALカード</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">最高効率はJALカード特約店利用時</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Pay</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">26,666～80,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18,181</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">最高効率はJALカードチャージ + 外貨決済。カードチャージは1 LSP/moの上限</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">住宅ローン</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100,000～</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20 / 借入</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">資産運用</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / 開設</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">基本的に一人一度だけ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e旅計画</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300,000～</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / 回</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NEOBANK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">約16,833</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">841</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6 / year</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">最高効率は50年預けっぱなしの場合</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NEOBANKプレミアム</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">392</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">392</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14 / year</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">トラリピ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">よくわからない</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Mall, 機内販売</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">マイレージパーク</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">上限等は各ショップの条件に依存</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ジャルパック</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL ABC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4,540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">最高効率は関東～中部の往復120サイズ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL MaaS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8,000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wellness &amp; Travel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">550</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">550</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALでんき</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">302</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL光</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4,070</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kariteco</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,880</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALモバイル</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">440</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALウォーター</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,380</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALガス</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">---</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">736</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / month</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>比較的おもしろい結果となりました。インフラ系は、対応エリアであれば使うことを検討してもいいのかもしれません。個人的には、マイレージパークを改めてちゃんと検討することと、旅行の際にジャルパック(ダイナミックパッケージ)などを改めて見るのが大事な気がしてきました。</p>
+</div>
+<div class="paragraph">
+<p>ただし、くれぐれも手段の目的化をやりすぎないようにしましょう。インフラ契約の効率を追求して、電気とガスの使用量0の専用の部屋を借りるとかし始めると末期だと思います。</p>
+</div>
+<div class="paragraph">
+<p>いや、そんなに使わないahamoを副回線として契約してしまった自分も若干その域に入っている可能性がありますが (海外旅行に行った際に便利という言い訳をしつつ)。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_注意書き">注意書き</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>今回から生成AIによるproofreadを有効にしました。proofread結果を改めて見直したうえで適用しているので、誤字とか表記ゆれの修正くらいになっています。今回はGPT-6 Lunaを利用しました。</p>
+</li>
+</ul>
+</div>
+</div>
+</div></div>
+      </article>
+    </main>
+    <footer class="text-gray-500 dark:text-gray-400 py-1 text-center border-t border-gray-200 dark:border-gray-800 text-xs bg-white dark:bg-gray-950">
+      <div class="max-w-6xl mx-auto px-4 flex justify-between">
+        <p>nikory - Ver. 1.1</p>
+        <p>Copyright &copy; 2018-2026<a class="ml-1" href="https://github.com/nikorisoft">nikorisoft</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
