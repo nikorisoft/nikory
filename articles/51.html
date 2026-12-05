@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>If Generative AI Generates My Blog, What Shall I Do? - nikory</title>
+    <base href="..">
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;family=Roboto+Mono:ital,wght@0,100..700;1,100..700&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="./css/nikori26.css">
+    <link rel="stylesheet" href="./css/a11y-light.css">
+    <link rel="stylesheet" href="./css/asciidoc.css">
+    <meta property="og:description" content="この記事自体を生成AIで作成するとどうなるかについて試行したもの">
+    <meta property="og:image" content="https://nikori.jp/nikory/resources/tbs/thumbnail-51.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="nikory (nikorisoft blog)">
+    <meta property="og:title" content="If Generative AI Generates My Blog, What Shall I Do? - nikory">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://nikori.jp/nikory/articles/51.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 text-base font-sans flex flex-col min-h-screen selection:bg-theme-600 selection:text-gray-50 transition-colors duration-200">
+    <header class="bg-theme-600 dark:bg-theme-700 text-white py-1 px-4 shadow-sm flex items-center">
+      <div class="max-w-6xl mx-auto flex w-full justify-between items-baseline">
+        <h1 class="text-2xl font-bold leading-none"><a href="/">nikori.jp</a></h1>
+        <nav>
+          <ul class="flex space-x-4 text-sm font-medium">
+            <li><a href="../index.html">Articles Index</a></li>
+            <li><a href="./articles/51.html">Latest Article</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-grow py-4 px-4">
+      <article class="max-w-6xl mx-auto">
+        <header class="mb-3 border-b border-gray-200 dark:border-gray-800 pb-2 flex flex-col md:flex-row justify-between md:items-end">
+          <h2 class="text-3xl font-bold mb-2">If Generative AI Generates My Blog, What Shall I Do?</h2>
+          <div class="text-xs text-gray-500 dark:text-gray-400 flex space-x-3 pb-1 justify-end"><span>
+              <time>2026/12/06</time></span><span>by<a class="ml-1" href="https://github.com/nikorisoft" target="_blank">nikorisoft</a></span></div>
+        </header>
+        <div class="contents converted"><div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>このエントリは、<a href="https://adventar.org/calendars/13197">FederatedでAgenticなぴょこりんクラスタ Advent Calendar 2026</a>のために書かれたものです。</p>
+</div>
+<div class="paragraph">
+<p>さて、最近はなんでもAI、AIというようでして、自動化できるものは自動化してしまうのが良いことかと思われます。であれば、手作業の極みたるこのblog執筆こそ自動化できるのではないでしょうか？</p>
+</div>
+<div class="paragraph">
+<p>ということで、まあ、世の中そういった自動生成の記事が量産されて、インターネットデブリなどと揶揄されるわけですが、今更ながらこのblogの文体などを真似するようにして、記事を書かせてみるとどうなるかを試してみたいと思います。</p>
+</div>
+<div class="paragraph">
+<p>対象とするのはちょうど、<a href="./articles/50.html">一個前</a>のJAL LSPの効率に関する記事で、いろいろ調査したうえでそれをまとめるのは、ハルシネーションも減った最近の生成AIにとっては、適した記事といえるのではないでしょうか。</p>
+</div>
+<div class="paragraph">
+<p>ということで、まずは、過去のこのblogのソースファイルを与えて、このblogのWriting Styleをmarkdown形式で出力しました。そのうえでJALのLSPのため方ページのリンクを与えて、それぞれについて解説する記事を、このmarkdownのstyleに従って書くようにプロンプトを与えて生成させてみました。</p>
+</div>
+<div class="paragraph">
+<p>ちなみに、生成されたWriting Styleを抜粋したものを下記に示しますが、確かにという感じですね。</p>
+</div>
+<pre><code><span class="hljs-bullet">-</span> <span class="hljs-strong">**Stance &amp; Energy:**</span> Calm, observant, and low-key. Avoid enthusiastic &quot;influencer&quot; or SEO-blogger energy. Present niche hobbies (rail/airport completionism, airline mileage runs, classical music analysis, transit infrastructure) matter-of-factly, as if chatting with a knowledgeable peer.
+
+<span class="hljs-bullet">-</span> <span class="hljs-strong">**Humor Style (Dry, Deadpan, Self-Deprecating):**</span>
+
+<span class="hljs-bullet">  -</span> Downplay your own projects, effort, or blog updates (<span class="hljs-code">`というだけの記事`</span>, <span class="hljs-code">`だからどうということもないのですが`</span>, <span class="hljs-code">`あまり変わり映えのしない、つまらない目標`</span>).
+
+<span class="hljs-bullet">  -</span> Include self-aware meta-commentary on writing fatigue, procrastination, or recurring habits (<span class="hljs-code">`ここまで書いてきて大分疲れてきましたが`</span>, <span class="hljs-code">`人はなぜ過ちを繰り返すのか`</span>, <span class="hljs-code">`フラグじゃないです。`</span>).
+
+(略)
+
+<span class="hljs-bullet">-</span> <span class="hljs-strong">**Dry Confirmation Tags:**</span> End a paragraph or wry observation with a standalone <span class="hljs-strong">**`はい。`**</span> or <span class="hljs-strong">**`ええ。`**</span> (e.g., <span class="hljs-code">`ウェルビーイングですね。はい。`</span>, <span class="hljs-code">`NECでした。はい。`</span>, <span class="hljs-code">`ゆっくりと見ます。ええ。`</span>).
+
+<span class="hljs-bullet">-</span> <span class="hljs-strong">**Standalone Afterthoughts:**</span> Place a brief, trailing qualifier as its own sentence after a period: <span class="hljs-strong">**`きっと。`**</span>, <span class="hljs-strong">**`たぶん。`**</span>, <span class="hljs-strong">**`確か。`**</span>, <span class="hljs-strong">**`スタートだけは。`**</span>, <span class="hljs-strong">**`寒かったですが。`**</span>, <span class="hljs-strong">**`1時間ですし。`**</span>.
+
+<span class="hljs-bullet">-</span> <span class="hljs-strong">**Softened Endings:**</span> Frequently close thoughts with <span class="hljs-code">`～という感じです`</span>, <span class="hljs-code">`～といったところです`</span>, <span class="hljs-code">`～でしょうか`</span>, <span class="hljs-code">`～ですねえ`</span>, <span class="hljs-code">`～次第です`</span>, or <span class="hljs-code">`～と言えなくもないですが`</span>.
+
+<span class="hljs-bullet">-</span> <span class="hljs-strong">**Parenthetical Asides:**</span> Heavily use <span class="hljs-strong">**half-width parentheses `(...)`**</span> mid-sentence or at the end of a sentence for caveats, self-teasing labels, and extra details—e.g., <span class="hljs-code">`(言い訳)`</span>, <span class="hljs-code">`(暴論)`</span>, <span class="hljs-code">`(フラグ)`</span>, <span class="hljs-code">`(繰り返し)`</span>, <span class="hljs-code">`(結局適当)`</span>, <span class="hljs-code">`(なんだそれは)`</span>, <span class="hljs-code">`(別にアルペジオが悪いわけではないですので念のため)`</span>.</code></pre>
+<div class="paragraph">
+<p>以下が生成された記事の内容です。単に貼るだけだと芸がないので、適当なコメントを加えていきたいと思います。</p>
+</div>
+<div class="paragraph">
+<p>生成に利用したモデルは、Gemini 4 Neon(Thinking: Medium)です。なお、内容の正確さについては、今回は見直していませんので、もしかしたら間違いを含んでいるかもしれませんので、そこはご了承ください。前回の自分の記事も、どこかでミスがある可能性はあるので、そこは本当は同じなんですけどね。</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>2024年1月からJALの新しい生涯実績プログラム「JAL Life Status プログラム」が始まってから、早いものでもうすぐ3年が経とうとしています。自分もこれまで主にFOP(FLY ON ポイント)ベースで飛行機に乗ってきた口ですが、JGC(JALグローバルクラブ)の入会基準がLife Status ポイント(以下、LSP)へと完全に移行したこともあり、遅ればせながらLSPの仕様をちゃんと整理しておこうと思い立ちました。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+自分は「口」という表現は使わないですね。まあでも、それっぽく始まっていると言えるでしょう。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>この記事では、まずLSPの概要と従来のFOPとの獲得戦略の違いを確認したうえで、JAL公式サイトの<a href="https://www.jal.co.jp/jp/ja/jmb/lsp/service/">Life Status ポイントをためる</a>に掲載されている各対象サービスについて、「1 LSPを獲得するのにいくら必要か(JPY/LSP)」を平均的なケースと最良のケースに分けて計算・考察してみます。最後に一覧表と、計算してみて気づいた効率以外の知見をまとめる、というだけの記事です。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+最後に「記事」を繰り返していて、段落構成的に変になっているところがそれっぽいですね。
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_lspの概要とfopとの獲得戦略の違い">LSPの概要とFOPとの獲得戦略の違い</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>まずは前提の整理から。LSPはJALグループ便への搭乗だけでなく、JALカードやJAL Pay、通信・光熱費、ネット通販、株主優待といった日常の各種サービス利用に応じて積算される生涯ポイントです。FOPのように毎年リセットされることはなく、有効期限なしで積み上がっていきます。累計ポイント数に応じてStarグレードが決まり、JGCへの入会資格が得られる <strong>Three Star</strong> には <strong>1,500 LSP</strong> が必要になります(その上にFour Star: 3,000、Five Star: 6,000、Six Star: 12,000と続きますが、上を見始めると気が遠くなるのでいったん忘れます)。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+JGCはすでに達成していてFour Starを目指そうとしているので、この最後の記述はおかしいですね(後ろの結論の部分では正しく認識をしているようなので整合性の取れない表現です)。FiveとかSixは気が遠くなるのはその通りですが。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>さて、FOPとLSPでは、同じJALのステイタス系ポイントでありながら、獲得戦略がまるで別物になっています。主な違いは以下の3点でしょうか。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>時間軸の違い:</strong> FOPは毎年1月～12月の単年決戦ですが、LSPは生涯累積の長期戦です。短期集中で50,000 FOPを叩き出す「修行」的なアプローチは、LSPでは必須ではなくなりました(やろうと思えばできなくもないですが)。</p>
+</li>
+<li>
+<p><strong>獲得ソースの違い:</strong> FOPは原則としてフライト搭乗のみで貯まります(年会費約60万円の招待制カードなど一部例外はありますが)。他方、LSPはフライト以外の日常生活サービス、いわゆる「JAL経済圏」のほぼ全域が対象になっています。</p>
+</li>
+<li>
+<p><strong>フライトにおける評価軸の違い:</strong> ここが一番面白いところで、FOPは「区間マイル × 運賃倍率 × 路線倍率 + 搭乗ボーナス」で計算されるため、長距離路線かつ高倍率運賃(羽田-那覇や羽田-石垣のファーストクラスなど)が正義でした。一方のLSPは、国内線が <strong>距離・運賃・クラスを問わず一律1搭乗5 LSP</strong> 、国際線が <strong>運賃・クラスを問わず1,000区間マイルごとに5 LSP</strong> (端数繰越あり)という極めてシンプルな仕様です。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「単年決戦」という表現は使わないですね。「長期戦」は使ってしまうことがありますが。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>つまるところ、フライトでLSPを稼ごうとする場合、国内線では「短距離でも何でもいいのでとにかく安く回数を乗る」、国際線では「距離単価(円/マイル)が安いエコノミークラスの長距離便に乗る」という、FOP修行とはほぼ逆方向の最適化が働くことになります。さらにそこへ日常サービス系のLSPが乗ってくるため、全体としては「単価(JPY/LSP)」と「獲得上限(スループット)」のバランスをどう組むか、という設計問題になります。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_サービス別の獲得効率jpylspの調査と考察">サービス別の獲得効率(JPY/LSP)の調査と考察</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ここからは、<a href="https://www.jal.co.jp/jp/ja/jmb/lsp/service/">公式サイトの対象サービス一覧</a>(2026年11月時点)をベースに、カテゴリごとの獲得効率を「平均的な場合」と「最良の場合」に分けて見ていきます。なお、ここでは単純比較のため、対象サービスの利用金額や月額料金・年会費をそのまま獲得LSPで割った表面上の数値(JPY/LSP)を基本としつつ、既存支出の振替や資産の預け入れといった性質の違いは都度補足します。</p>
+</div>
+<div class="sect2">
+<h3 id="_1_フライト">(1) フライト</h3>
+<div class="sect3">
+<h4 id="_jalグループ国内線1搭乗_5_lsp">JALグループ国内線(1搭乗 = 5 LSP)</h4>
+<div class="paragraph">
+<p>国内線はマイル積算対象運賃であれば1搭乗につき一律5 LSPです。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> セイバー等の一般的な事前購入運賃で片道15,000～20,000円程度とすると、 <strong>3,000～4,000円/LSP</strong> となります。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> JAL国内線航空券タイムセール(片道6,600円～7,700円前後)や離島短距離路線などの安価な運賃を狙えば、 <strong>1,320～1,540円/LSP</strong> まで下がります。さらに不定期に実施される「LSP 2倍キャンペーン」(1搭乗10 LSP)と重なれば、理論上は <strong>660～770円/LSP</strong> です。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+LSP 2倍キャンペーンは話が複雑になるので、前回は言及を避けていました。条件や上限が良く変わりますし。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>FOP基準では見向きもされなかった短距離・最安運賃の路線が一気に主戦場になるのが印象的です。距離を稼ぐ必要がないので、空港滞在時間や移動の疲労も最小限に抑えられます(そういう問題なのかという気もしますが)。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+最後のカッコの中は、文体を合わせようとして、何がいいたいのかわからなくなってますね。そういう問題でしょうが。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jal国際線1000区間マイル_5_lsp">JAL国際線(1,000区間マイル = 5 LSP)</h4>
+<div class="paragraph">
+<p>国際線は実区間マイル1,000マイルごとに5 LSPで、1,000マイル未満の端数は次回に繰り越されます。エコノミークラスの割安運賃(マイル積算率30%や50%など)でも区間マイルは100%カウントされるため、FOPよりはるかに素直な計算になります。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 例えば東京-バンコク往復(約5,738区間マイル、約28.7 LSP相当)が12～15万円程度とすると <strong>約4,200～5,200円/LSP</strong> 。欧米往復(例: 東京-ニューヨーク往復13,478マイル、約67.4 LSP相当)をエコノミー20～25万円で乗るなら <strong>約3,000～3,700円/LSP</strong> といったところです。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> タイムセールや比較的安価な時期のエコノミー運賃で、欧米長距離を15万円前後、あるいは東南アジア往復を8～9万円前後で確保できれば <strong>約2,200～3,000円/LSP</strong> 程度まで圧縮できます。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+このあたりの計算はさすがに正確ですね。航空券の値段については根拠不明ではありますが、少なくとも自分が調べたものにつちえは、同じ結論になっています。欧米はどうせ高いだろうと調べなかったのですが、この主張に従うともしかして安いのでしょうか。とはいえ、ここは具体的に書きたいところですよね。いきなりIATAコードが出てきて、読者に意味不明だと思われたり、また始まったと思われてこそこのページだと思うので。
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>なお、フライトカテゴリには「JALビジネスアビエーションチャーター(200マイル = 1 LSP)」も載っていますが、プライベートジェットのチャーター料金をJPY/LSPで語るのはさすがに自分のスコープ外ですので割愛します。はい。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+ここが一番いけてないところです。確かに公共交通でなくなるのは事実ですが、フライトである以上、調べておくべきなのでは？
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_金融決済">(2) 金融・決済</h3>
+<div class="sect3">
+<h4 id="_jalカード2000マイル_5_lsp">JALカード(2,000マイル = 5 LSP)</h4>
+<div class="paragraph">
+<p>ショッピングマイルの積算2,000マイルごとに5 LSP(400マイルあたり1 LSP)です。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> ショッピングマイル・プレミアム加入(100円 = 1マイル)を前提とした通常決済では、40,000円で1 LSPなので <strong>40,000円/LSP</strong> です(未加入だと80,000円/LSP)。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> JALカード特約店(100円 = 2マイル)での決済なら半額の <strong>20,000円/LSP</strong> 。さらにLSP 2倍キャンペーン適用月であれば <strong>10,000～20,000円/LSP</strong> になります。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>数字だけ見ると高く見えますが、あくまで日常の生活費をJALカードに通すだけなので、純粋な追加出費は年会費(およびショッピングマイル・プレミアム年会費)のみ、という点は割り引いて見る必要があります。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「生活費をカードに通す」という表現がすごく嫌ですね。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jal_luxury_card2500マイル_5_lsp_年間利用ボーナス">JAL Luxury Card(2,500マイル = 5 LSP + 年間利用ボーナス)</h4>
+<div class="paragraph">
+<p>2025年8月に追加された高額カードです。基本は2,500マイルごとに5 LSPですが、年間利用額1,000万円ごとに75 LSPの追加積算があります。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 通常版(年会費242,000円・基本還元率1.25%)で年間1,000万円未満の利用だと、200,000円で5 LSP = <strong>40,000円/LSP</strong> となり、通常JALカードと変わりません。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> 通常版でちょうど年間1,000万円決済すると基本250 LSP + ボーナス75 LSP = 325 LSPとなり <strong>約30,769円/LSP</strong> 。招待制のLimited版(年会費599,500円・還元率1.50%)で1,000万円決済なら計375 LSPで <strong>約26,667円/LSP</strong> です。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>もっとも、年会費だけで国内線タイムセールに何十回も乗れてしまう金額なので、LSP単価だけを目的に持つカードではないように思われます。たぶん。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+この「たぶん。」というのは何度か使った自覚はあるのですが、こんなに使うほどですかね？
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jal_pay_jal_pay両替_jalカードチャージ">JAL Pay / JAL Pay両替 / JALカードチャージ</h4>
+<div class="paragraph">
+<p>JAL Pay関連は積算ルートが3つに分かれています。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>JAL Pay通常決済(400マイル = 1 LSP):</strong> 国内の基本還元率は0.5%(200円 = 1マイル)なので、平均的には <strong>80,000円/LSP</strong> とかなり重めです。ただし海外利用(基本還元率1.2%)なら <strong>約33,334円/LSP</strong> まで改善します(なお、ボーナスマイル分はLSP判定の対象外です)。</p>
+</li>
+<li>
+<p><strong>JAL Pay両替(300マイル = 1 LSP):</strong> 外貨から日本円への通常両替が対象で、60,000円相当につき300マイル = 1 LSP(<strong>60,000円/LSP</strong>)となります。</p>
+</li>
+<li>
+<p><strong>JALカードチャージプログラム(月4万円以上チャージ + タッチ決済等1回以上 = 月1 LSP):</strong> 期間限定(2026年6月～2027年3月末)の施策ですが、チャージ額ベースで <strong>40,000円/LSP</strong> です。さらにチャージした4万円を国内決済で使い切れば通常決済分の200マイル(0.5 LSP相当)も貯まるため、合算すると4万円で1.5 LSP相当(<strong>約26,667円/LSP</strong>)になります。上限が月1 LSPなので、毎月4万円ちょうどを通すのが最適解という設計です。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「重め」「通す」というのがAI的表現ですね。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jal_neobank円普通預金外貨普通預金プレミアム">JAL NEOBANK(円普通預金・外貨普通預金・プレミアム)</h4>
+<div class="paragraph">
+<p>2025年2月に追加された銀行系サービスです。円普通預金(月末残高100万円以上かつ翌月1～5日の最終残高10万円以上)のマイル積算6回ごとに1 LSP、外貨普通預金(月末残高円換算1万円以上等)のマイル積算6回ごとに2 LSPが貯まります。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合(未加入):</strong> 預金条件を満たし続ければ追加の手数料なしで年間最大6 LSP。支出ベースでは <strong>0円/LSP</strong> です(為替変動リスクや他行高金利預金との機会費用は別途ありますが)。</p>
+</li>
+<li>
+<p><strong>最良の場合(JAL NEOBANKプレミアム加入):</strong> 年会費5,500円のプレミアムに加入すると、円普通預金が6回で3 LSP(年6)、外貨普通預金が6回で6 LSP(年12)、半期ボーナスマイル1回ごとに1 LSP(年2)となり、年間最大20 LSPまで跳ね上がります。年会費をそのまま割ると <strong>275円/LSP</strong> (未加入との増分14 LSPあたりで見ても約393円/LSP)という、全サービス中でも屈指の効率です。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>他にも金融系には、JAL住宅ローン(融資実行で20 LSP)、JALの資産運用(口座開設で1 LSP)、JAL e旅計画(1口30万円以上で1 LSP)、JALのマイルがたまるトラリピ(400マイルで1 LSP・年上限100 LSP)などがありますが、LSPのために住宅ローンを組む人はさすがに少数派でしょうから(たぶん)、一覧表での整理にとどめます。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+自分の記事では、一番内容を把握していなかった「トラリピ」を解説してくれるかなと思ったのですが、やっぱり軽く流されてしまいました。
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_ショッピング">(3) ショッピング</h3>
+<div class="sect3">
+<h4 id="_jal_mall_jal機内販売100マイル_1_lsp">JAL Mall / JAL機内販売(100マイル = 1 LSP)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 基本の積算率が100円 = 1マイルなので、10,000円で1 LSP(<strong>10,000円/LSP</strong>)となります。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> マイル2倍～5倍(あるいはそれ以上)のキャンペーン商品を狙えば <strong>2,000～5,000円/LSP</strong> 程度まで下がります。さらにJALカードで決済すれば特約店マイル分のLSPも別枠で加算されるため、実効効率はもう一段良くなります。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jalマイレージパーク対象ショップ100マイル_1_lsp">JALマイレージパーク(対象ショップ、100マイル = 1 LSP)</h4>
+<div class="paragraph">
+<p>2024年12月末に追加された、いわゆるポイントモール経由のネット通販です。楽天市場やYahoo!ショッピング、ビックカメラ.comなどのLSP対象ショップが該当します。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 200～300円 = 1マイルのショップが多いため、 <strong>20,000～30,000円/LSP</strong> が目安です。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> 100円 = 1～2マイルの高還元ショップやマイルアップキャンペーンを利用すれば <strong>5,000～10,000円/LSP</strong> です。こちらも決済に使うJALカードのLSPと二重取りできるのが強みで、普段のネット通販でひと手間挟むだけで実質タダでLSPが上乗せされます。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_4_旅行お出かけ">(4) 旅行・お出かけ</h3>
+<div class="sect3">
+<h4 id="_ジャルパックツアー国内1回_3_lsp海外1回_10_lsp">ジャルパックツアー(国内1回 = 3 LSP、海外1回 = 10 LSP)</h4>
+<div class="paragraph">
+<p>2025年7月の基準改定で獲得ポイントが大幅に引き上げられました。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 国内ツアー(航空券+宿泊)を5～6万円程度とするとツアー単体で <strong>約16,700～20,000円/LSP</strong> 。海外ツアーを15～25万円程度とすると <strong>約15,000～25,000円/LSP</strong> です。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> 国内ダイナミックパッケージの安価なプラン(2.5～3万円前後)ならツアー単体で <strong>約8,300～10,000円/LSP</strong> 。海外もアジア近距離の安価なツアー(5～8万円前後)なら <strong>約5,000～8,000円/LSP</strong> です。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>ここで見逃せないのが、ジャルパックツアーには当然ながら <strong>往復のフライト搭乗分LSPも別途加算される</strong> という点です。国内ツアーならツアー3 LSP + 往復搭乗10 LSP = 計13 LSPとなるため、3万円のツアーなら合算で <strong>約2,300円/LSP</strong> まで下がります。宿泊費込みでこの単価なら、普通に旅行するついでとしてはかなり優秀な部類ではないでしょうか。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jal_abc200マイル_1_lsp_jal_maas400マイル_1_lsp">JAL ABC(200マイル = 1 LSP) / JAL MaaS(400マイル = 1 LSP)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>JAL ABC:</strong> 空港宅配や海外WiFiレンタル等が対象。通常100円 = 1マイル相当なら <strong>20,000円/LSP</strong> 、マイル増量キャンペーン時で <strong>10,000円/LSP</strong> 程度です。</p>
+</li>
+<li>
+<p><strong>JAL MaaS:</strong> 空港アクセスの乗車券購入等が対象。通常200円 = 1マイルなら <strong>80,000円/LSP</strong> 、100円 = 1マイル対象でも <strong>40,000円/LSP</strong> なので、効率重視で狙うというより「使ったらおまけで貯まる」くらいの立ち位置です。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_5_ライフスタイルサブスク固定費系">(5) ライフスタイル(サブスク・固定費系)</h3>
+<div class="paragraph">
+<p>ここが最近のLSP界隈で最も注目されている領域です。いずれも「毎月1マイル以上積算で1 LSP」あるいは「登録1カ月で1 LSP」という仕組みで、上限が月1 LSP(年12 LSP)に固定されています。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「ここが最近のLSP界隈で最も注目されている領域」って、そうなんですか？
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_jal_wellness_travel1カ月_1_lsp">JAL Wellness &amp; Travel(1カ月 = 1 LSP)</h4>
+<div class="paragraph">
+<p>歩数達成などでマイルが貯まるアプリサービスで、月額550円です。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的・最良の場合:</strong> 料金が一律のため、いずれも <strong>550円/LSP</strong> (年6,600円で12 LSP)です。ちゃんと歩けば毎月数百マイルは返ってくるため、マイル価値を差し引くと実質単価はさらに下がります(毎日歩くのが面倒でサボりがちになるのは別の問題ですが)。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+マイル価値のことを言うなら、フライトとかもちゃんと考慮しないといけなくなるので、前回は無視していました。なんでここだけ言及してるんでしょうか。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jalモバイル月1_lspiijmio版とahamo版の併用で月2_lsp">JALモバイル(月1 LSP、IIJmio版とahamo版の併用で月2 LSP)</h4>
+<div class="paragraph">
+<p>2025年4月にIIJmio版、2026年6月にahamo版が登場しました。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>平均的な場合:</strong> 音声SIMの標準的なプラン(IIJmioで月額850～1,500円程度、ahamoで月額2,970円)を契約した場合、 <strong>850～2,970円/LSP</strong> です。</p>
+</li>
+<li>
+<p><strong>最良の場合:</strong> IIJmio版の「データeSIM 2GBプラン」は月額440円なので、 <strong>440円/LSP</strong> となります。メイン回線を乗り換えなくても、通信障害時の予備回線として寝かせておくだけで毎月1 LSPが手に入る計算です。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「寝かせておく」も使わない表現ですね。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_jalでんき_jalガス_jal光_jalウォーター_jalでkariteco各月1_lsp">JALでんき / JALガス / JAL光 / JALウォーター / JALでkariteco(各月1 LSP)</h4>
+<div class="paragraph">
+<p>これらも利用マイルが積算された月に一律1 LSP(年上限12 LSP)です。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>表面上の単価:</strong> 月額料金をそのまま割ると、JALウォーターが <strong>2,380円～/LSP</strong> 、JALでkariteco(家電等のレンタルサブスク)が <strong>3,880円/LSP</strong> 、JALでんき・JALガス・JAL光は世帯の使用量次第で <strong>3,000～10,000円/LSP</strong> 程度になります。</p>
+</li>
+<li>
+<p><strong>最良(実質差額)の考え方:</strong> 電気・ガス・光回線はどのみち毎月発生する固定費ですので、現在契約している他社サービスとの料金差額をコストとみなすのが妥当です。料金水準が同等であれば実質 <strong>0円～数百円/LSP</strong> になりますが、逆に他社より月1,000円割高なら、その1,000円がそのままLSP購入単価になります。一方、ウォーターサーバーやkaritecoは元々使っていない人にとっては純粋な新規固定費になるため、本当にサービス自体が必要かどうかで評価が分かれます。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_6_株式保有議決権行使">(6) 株式保有・議決権行使</h3>
+<div class="paragraph">
+<p>日本航空株式会社の株式を同一株主番号で継続保有し、定時株主総会で議決権を行使するなどの条件を満たすと、保有株数に応じて毎年LSPが付与されます(100株で2 LSP、200株で5 LSP、500株で15 LSP、1,000株で25 LSP、以降1,000株ごとに+5 LSPで最大8,000株以上60 LSP)。また2026年には、社債型種類株式の継続保有によるLSP付与も対象に加わりました。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>キャッシュアウト基準:</strong> 株式は消費ではなく資産の保有であり配当も出るため、純粋な支出ベースでは <strong>0円/LSP</strong> です。</p>
+</li>
+<li>
+<p><strong>必要投資額基準:</strong> 仮に株価を2,500円前後と置くと、最も1株あたりのLSP効率が高いのは <strong>500株(約125万円で年15 LSP)</strong> のラインで、投資額あたり <strong>約83,333円/LSP・年</strong> です(100株だと約125,000円/LSP・年、1,000株だと約100,000円/LSP・年)。もちろん株価が数%動いただけで数万円が吹き飛ぶ世界ですので、LSP目的だけで無理に持つものではありません。念のため。</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+このセクションは、自分もこのLSPを獲得していながら、すっかり忘れていました。というか、500株で増えるんですね。買い増そうかな・・
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_効率比較のまとめとそれ以外で気づいた知見">効率比較のまとめと、それ以外で気づいた知見</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ここまでの調査結果を表にまとめます。なお、「支出の性質」が異なるものを同じ土俵に並べているため、表の右端に性質の分類と上限・備考を併記しています。</p>
+</div>
+<table class="tableblock frame-none grid-rows stretch">
+<colgroup>
+<col width="18.1818%">
+<col width="18.1818%">
+<col width="18.1818%">
+<col width="18.1818%">
+<col width="27.2728%">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">サービス名</th>
+<th class="tableblock halign-left valign-top">積算基準</th>
+<th class="tableblock halign-left valign-top">平均的な効率(JPY/LSP)</th>
+<th class="tableblock halign-left valign-top">最良の場合の効率(JPY/LSP)</th>
+<th class="tableblock halign-left valign-top">支出の性質・年間上限・備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALグループ国内線</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1搭乗 = 5 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,000～4,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,320～1,540円 (2倍時660円～)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 上限なし / 距離・運賃不問</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL国際線</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,000区間マイル = 5 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,000～5,200円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,200～3,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 上限なし / 端数繰越あり</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALカード</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,000マイル = 5 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40,000円 (SMP加入時)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20,000円 (特約店 / 2倍時10,000円)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">決済振替 / 上限なし / 別途年会費</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Luxury Card</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,500マイル = 5 LSP (+ボーナス)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">約26,667～30,769円 (年1,000万円時)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">決済振替 / 高額年会費(24.2万～59.95万円)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Pay (通常決済)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400マイル = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">80,000円 (国内0.5%)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">約33,334円 (海外1.2%)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">決済振替 / 上限なし / ボーナス分対象外</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Pay (カードチャージ)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">月4万円チャージ+1回利用 = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">約26,667円 (消費分0.5 LSP合算)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">決済振替 / 上限月1 LSP / 期間限定</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL NEOBANK (プレミアム)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">預金マイル回数等 (年最大20 LSP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0円 (未加入・年最大6 LSP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">275円 (年会費5,500円 ÷ 20 LSP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">資産拘束+年会費 / 上限年20 LSP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Mall / 機内販売</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100マイル = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,000～5,000円 (倍増時)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">既存・新規支出 / 上限なし / カードと二重取り可</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALマイレージパーク</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100マイル = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20,000～30,000円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5,000～10,000円 (高還元時)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">既存支出 / 上限なし / カードと二重取り可</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ジャルパックツアー (国内)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1回 = 3 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16,700～20,000円 (単体)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8,300～10,000円 (搭乗合算で約2,300円)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 上限なし / 往復10 LSP別加算</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ジャルパックツアー (海外)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1回 = 10 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15,000～25,000円 (単体)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5,000～8,000円 (単体)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 上限なし / 国際線LSP別加算</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL Wellness &amp; Travel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">登録1カ月 = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">550円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">550円 (歩数マイル考慮で実質さらに低)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 上限年12 LSP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALモバイル</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">毎月1マイル以上 = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">850～2,970円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">440円 (IIJmio データeSIM 2GB)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">固定費振替・新規 / 上限年12 LSP (2回線で24)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALでんき / ガス / 光</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">毎月1マイル以上 = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3,000～10,000円 (表面月額)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0円～数百円 (他社との差額ベース)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">固定費振替 / 各上限年12 LSP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JALウォーター / kariteco</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">毎月1マイル以上 = 1 LSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,380～3,880円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,380～3,880円</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">新規支出 / 各上限年12 LSP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAL株式保有・議決権行使</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100株2 LSP～ (500株15 LSP等)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0円 (消費支出ベース)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0円 (投資額基準で500株が最良)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">資産拘束 / 上限年60 LSP / 株価変動リスク有</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>さて、ここまで一通り数字を出してみて、単なるJPY/LSPの大小以外にもいくつか興味深い構造が見えてきました。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「興味深い構造」がAIっぽい言い回しですね。
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_1_支出の性質を分けないと議論が噛み合わない">(1) 「支出の性質」を分けないと議論が噛み合わない</h3>
+<div class="paragraph">
+<p>表面上のJPY/LSPを並べると、JALモバイル(440円)やJAL Wellness &amp; Travel(550円)が圧倒的に優秀で、JALカード(40,000円)やJALマイレージパーク(20,000～30,000円)は効率が悪く見えます。しかし実際には、ここには以下の3種類の異なるお金の動きが混ざっています。</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>純粋な新規支出:</strong> 修行目的のフライト、不要なサブスク契約など</p>
+</li>
+<li>
+<p><strong>既存生活費の振替:</strong> クレジットカード決済、ネット通販の経由、電気・ガス・通信の切り替え</p>
+</li>
+<li>
+<p><strong>資産の移動・拘束:</strong> 銀行預金、株式保有</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>生活費の振替であれば、他社サービスとの還元率差や料金差(機会費用)だけが真のコストになります。逆に、単価500円だからといって不要なサブスクを5つも6つも契約すれば、それは純粋にキャッシュが減っているわけです。表の数字を見るときは、この3区分を頭の中で分離しておく必要があります。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+まあそこは正論なんですが、ここをごっちゃにしてこそ狂信者たる資格が出るのではないでしょうか。まあ自分も、少し真のコストの話をしていたので、徹底してなかったという反省はあります。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_単価とスループット上限の完全なトレードオフ">(2) 単価とスループット(上限)の完全なトレードオフ</h3>
+<div class="paragraph">
+<p>LSPの仕組みで最もよくできている(というか、JAL側がうまく制御している)と感じたのが、 <strong>単価の安い手段ほど厳格な年間上限が設けられており、すぐにサチる</strong> という構造です。</p>
+</div>
+<div class="paragraph">
+<p>例えば、単価最強クラスのJAL NEOBANKプレミアム(年20)、JALモバイル(年12)、JAL Wellness &amp; Travel(年12)、JALでんき・ガス・光(計年36)、JAL株500株(年15)を全部かき集めても、年間で95 LSP程度にしかなりません。これだけでJGC(1,500 LSP)に到達しようとすると、実に15年以上かかります。時間を短縮してスループットを上げようとすると、結局のところ上限のない「国内線タイムセールへの搭乗」か「JALカード・JAL Mall等での決済額の積み上げ」を並列稼働させるしかない、という設計になっています。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+無理に「並列稼働」という表現を使ってるように見えます。そもそもそこまで強調すべき項目ですかね、これ。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_多重取りのルート設計が地味に効く">(3) 「多重取り」のルート設計が地味に効く</h3>
+<div class="paragraph">
+<p>同じ1回の消費行動に対して、複数のLSP積算基準を同時に通過させられる組み合わせがいくつか存在します。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>JALマイレージパーク(またはJAL Mall) × JALカード決済</p>
+</li>
+<li>
+<p>ジャルパックツアー × 国内線・国際線の搭乗実績</p>
+</li>
+<li>
+<p>JALカードからのチャージ × JAL Payでの決済</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>特にジャルパック国内ツアーは、ツアー特典の3 LSPと往復搭乗の10 LSPが合算されるうえ、支払いをJALカードにすれば特約店マイルまで乗ってきます。単体で見ると微妙に見えるサービスでも、組み合わせ前提で評価し直すと印象が変わるケースが少なくありません。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「多重取り」「効く」というAI言葉が出てますね。「乗ってきます」もそうかも。
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_4_ルール改定とキャンペーンの頻度が高く静的な最適解が組みにくい">(4) ルール改定とキャンペーンの頻度が高く、静的な最適解が組みにくい</h3>
+<div class="paragraph">
+<p>2024年の制度開始からまだ3年足らずですが、2025～2026年にかけて対象サービスの追加(NEOBANK、モバイル、マイレージパーク、Luxury Card、ガス・ウォーター等)やジャルパックの獲得数引き上げ、さらには周年記念の「LSP 2倍キャンペーン」などがかなりのペースで投入されています。FOPの時代と比べると、LSPは良くも悪くも「ムービングゴール」感が強く、今の前提で10年計画をガチガチに組んでも、たぶん2年後にはもっと効率のいい新サービスが出てきて前提が崩れます。ええ。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+「ええ。」は無理に文体を合わせて付け加えた感がありますね。とはいえ、ルール改定が頻繁という点は確かに、意識すべき点なのかもしれません。だからこそおもしろいのですが。
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_まとめ">まとめ</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ということで、JALのLife Status ポイントの獲得効率をサービスごとに一通り計算してみました。</p>
+</div>
+<div class="paragraph">
+<p>結論としては、単価の安い固定費・金融系サービス(NEOBANKプレミアム、JALモバイル、Wellness &amp; Travel、既存固定費の切り替えなど)で年間のベースロードを無理のない範囲で固めつつ、普段の決済や通販をJALカード＋マイレージパークに寄せて、あとは飛行機に乗りたいときにタイムセールや2倍キャンペーンを拾っていく、というのが一番ストレスの少ない現実解になりそうです。</p>
+</div>
+<div class="paragraph">
+<p>自分の場合、すでにJGC自体は旧制度のFOP修行時代に取得済みなので、いまさら必死に1,500 LSPを急ぐ理由はないのですが、Four Star(3,000 LSP)あたりが現実的な射程に入ってくるのかどうか、まずは手元の年間獲得ペースを棚卸ししてみようと思います。たぶん。</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+この「たぶん。」も文体を無理に合わせてそうですね。二回はさすがにくどい気がします。結論は、まともすぎてつまらないですね。自分の記事は、何も結論としてまとめられていなかったので、それはそれでどうなのかという感じですが。あとは、「射程」「棚卸し」もAIっぽい表現ですね。
+</td>
+</tr>
+</table>
+</div>
+<hr>
+<div class="paragraph">
+<p>以上が生成した内容とコメントです。いろいろと難癖をつけるところがあるとはいえ、一回の試行でこれだけ生成されてしまうと本当に自分で記事を書く意味とは何なのかと思うところですねえ。</p>
+</div>
+<div class="paragraph">
+<p>なお、オチを書き直させると下記のようになりました。</p>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_まとめ_2">まとめ</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ということで、JALのLife Status ポイントの獲得効率をサービスごとに一通り計算してみました。</p>
+</div>
+<div class="paragraph">
+<p>こうして並べてみると、効率よくLSPを集めるための手順自体は割とはっきり見えてきます。ところが、その最適解を冷静に眺め返してみると、だんだん妙な気分になってきます。</p>
+</div>
+<div class="paragraph">
+<p>飛行機に乗るためのステイタスが欲しいはずなのに、そのために使うあてもない予備のeSIMを契約し、毎日スマホの歩数計を気にしながら歩き、電力会社や銀行口座を次々とJAL系に切り替え、しまいにはFXの自動売買まで始めて為替相場に一喜一憂し、それでも足りずに観光もしないタイムセールの HND-ITM 往復や離島ピストンを繰り返す……。本来は「いつもJALを使ってくれるお得意様への感謝」として設計されたはずの生涯プログラムに対して、ここまで来ると完全に本末転倒です。</p>
+</div>
+<div class="paragraph">
+<p>しかも自分の場合、すでにJGC自体は旧制度のFOP時代に取得済みなので、いまさら必死になって1,500 LSPを急ぐ理由すらないのです。次の目標になりそうなFour Star(3,000 LSP)にしても、特典内容を冷静に見直せば「そこまでして狙う必要があるのか」という気もしなくもありません。</p>
+</div>
+<div class="paragraph">
+<p>……などと頭では分かっているはずなのに、この記事を書くために計算していたら「月額440円のJALモバイルのデータeSIMと、年会費5,500円のNEOBANKプレミアムくらいなら、単価もいいし入っておいて損はないのでは」と思い始めている自分がいます。人はなぜ過ちを繰り返すのか。ひとまずは深呼吸をして、勢いで申し込むのだけは踏みとどまろうと思います。今日は。</p>
+</div>
+<hr>
+<div class="paragraph">
+<p>だいぶよくなった気がします。惜しむらくは、eSIM(ahamoのほうですが)もNEOBANKプレミアムも自分は契約してしまっていることでしょうか。踏みとどまるわけないじゃないですか。Four Starを狙う必要ない？ マイル有効期限がなくなるとか一番大事な特典があるのに。</p>
+</div>
+<div class="paragraph">
+<p>AI生成を並べるのもとうにブームが過ぎ去った感があるので、今回はここで終えたいと思います。調べるのはAIに任せても、書かせるのはおもしろくないなと思った次第です。読者にとってはどっちでもいいのかもしれないですけどね。</p>
+</div>
+</div>
+</div></div>
+      </article>
+    </main>
+    <footer class="text-gray-500 dark:text-gray-400 py-1 text-center border-t border-gray-200 dark:border-gray-800 text-xs bg-white dark:bg-gray-950">
+      <div class="max-w-6xl mx-auto px-4 flex justify-between">
+        <p>nikory - Ver. 1.1</p>
+        <p>Copyright &copy; 2018-2026<a class="ml-1" href="https://github.com/nikorisoft">nikorisoft</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

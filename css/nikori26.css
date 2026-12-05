@@ -5,6 +5,21 @@
   :root, :host {
     --font-sans: "Open Sans", "BIZ UDPGothic";
     --font-mono: "PT Mono", "Cascadia Code";
+    --color-red-50: oklch(97.1% 0.013 17.38);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-red-950: oklch(25.8% 0.092 26.042);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-950: oklch(27.9% 0.077 45.635);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-blue-950: oklch(28.2% 0.091 267.935);
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-gray-100: oklch(96.7% 0.003 264.542);
     --color-gray-200: oklch(92.8% 0.006 264.531);
@@ -36,6 +51,7 @@
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-bold: 700;
+    --tracking-wider: 0.05em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-normal: 1.5;
@@ -47,6 +63,7 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --color-theme-50: #e6f6e7;
     --color-theme-200: #9ed9a0;
     --color-theme-300: #74cb79;
     --color-theme-400: #52bf5c;
@@ -54,7 +71,12 @@
     --color-theme-600: #20a434;
     --color-theme-700: #0e9228;
     --color-theme-800: #00811d;
+    --color-theme-900: #006203;
+    --color-secondary-50: #ede8f8;
+    --color-secondary-400: #7e5bd3;
     --color-secondary-500: #653ecb;
+    --color-secondary-700: #4c31bb;
+    --color-secondary-900: #221fa7;
   }
 }
 @layer base {
@@ -886,6 +908,161 @@
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
+  .converted .admonitionblock {
+    margin-block: calc(var(--spacing) * 3);
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+    border-color: var(--color-gray-400);
+    background-color: var(--color-gray-50);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    @media (prefers-color-scheme: dark) {
+      border-color: var(--color-gray-600);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-gray-900);
+    }
+  }
+  .converted .admonitionblock table {
+    margin: 0px;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .converted .admonitionblock td {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+    background-color: transparent;
+    padding: 0px;
+    vertical-align: top;
+  }
+  .converted .admonitionblock td.icon {
+    width: calc(var(--spacing) * 24);
+    padding-top: calc(var(--spacing) * 0.5);
+    padding-right: calc(var(--spacing) * 3);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+    color: var(--color-gray-600);
+    text-transform: uppercase;
+    -webkit-user-select: none;
+    user-select: none;
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-gray-400);
+    }
+  }
+  .converted .admonitionblock td.content {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+    color: var(--color-gray-800);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-gray-300);
+    }
+  }
+  .converted .admonitionblock p:last-child {
+    margin-bottom: 0px;
+  }
+  .converted .admonitionblock .note {
+    border-color: var(--color-blue-500);
+    background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-50) 60%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: color-mix(in srgb, oklch(28.2% 0.091 267.935) 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-blue-950) 30%, transparent);
+      }
+    }
+  }
+  .converted .admonitionblock .note td.icon {
+    color: var(--color-blue-700);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-blue-400);
+    }
+  }
+  .converted .admonitionblock .tip {
+    border-color: var(--color-theme-500);
+    background-color: color-mix(in srgb, #e6f6e7 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-theme-50) 70%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: color-mix(in srgb, #006203 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-theme-900) 20%, transparent);
+      }
+    }
+  }
+  .converted .admonitionblock .tip td.icon {
+    color: var(--color-theme-700);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-theme-400);
+    }
+  }
+  .converted .admonitionblock .important {
+    border-color: var(--color-secondary-500);
+    background-color: color-mix(in srgb, #ede8f8 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-secondary-50) 70%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: color-mix(in srgb, #221fa7 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-secondary-900) 20%, transparent);
+      }
+    }
+  }
+  .converted .admonitionblock .important td.icon {
+    color: var(--color-secondary-700);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-secondary-400);
+    }
+  }
+  .converted .admonitionblock .warning {
+    border-color: var(--color-amber-500);
+    background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-50) 70%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-amber-950) 30%, transparent);
+      }
+    }
+  }
+  .converted .admonitionblock .warning td.icon {
+    color: var(--color-amber-700);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-amber-400);
+    }
+  }
+  .converted .admonitionblock .caution {
+    border-color: var(--color-red-500);
+    background-color: color-mix(in srgb, oklch(97.1% 0.013 17.38) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-red-50) 70%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      background-color: color-mix(in srgb, oklch(25.8% 0.092 26.042) 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-red-950) 30%, transparent);
+      }
+    }
+  }
+  .converted .admonitionblock .caution td.icon {
+    color: var(--color-red-700);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-red-400);
+    }
+  }
   @media (prefers-color-scheme: dark) {
     .invert-when-dark {
       --tw-invert: invert(100%);
@@ -1319,6 +1496,10 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1361,6 +1542,7 @@
       --tw-drop-shadow-size: initial;
       --tw-duration: initial;
       --tw-ease: initial;
+      --tw-tracking: initial;
     }
   }
 }
