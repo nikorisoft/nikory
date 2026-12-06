@@ -1326,6 +1326,14 @@
     font-weight: var(--font-weight-normal);
     color: var(--color-gray-400);
   }
+  .generated-contents {
+    background-color: var(--color-theme-50);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 2);
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-theme-900);
+    }
+  }
 }
 @property --tw-rotate-x {
   syntax: "*";
