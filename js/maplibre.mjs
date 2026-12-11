@@ -19,14 +19,15 @@ const pointRadii = {
 };
 
 /**
+ * @param {Element} root
  * @param {string} id
  */
-function getTimelineItem(id) {
-    return document.querySelector(`div.timeline-item[data-l-id="${id}"]`);
+function getTimelineItem(root, id) {
+    return root.querySelector(`div.timeline-item[data-l-id="${id}"]`);
 }
 
-function getTimelineItems() {
-    return document.querySelectorAll("div.timeline-item");
+function getTimelineItems(root) {
+    return root.querySelectorAll("div.timeline-item");
 }
 
 /**
@@ -51,7 +52,7 @@ function getTimelineItems() {
  * @property {number} lon
  */
 
-function rebuildNitroxData() {
+function rebuildNitroxData(root) {
     /**
      * @type { TransportationItem[] }
      */
@@ -65,7 +66,7 @@ function rebuildNitroxData() {
      */
     const accommodations = [];
 
-    const ts = document.querySelectorAll("div.timeline-item[data-l-type='transportation']");
+    const ts = root.querySelectorAll("div.timeline-item[data-l-type='transportation']");
     for (const t of ts) {
         const id = t.getAttribute("data-l-id");
         if (id == null) {
@@ -109,7 +110,7 @@ function rebuildNitroxData() {
             track,
         });
     }
-    const vs = document.querySelectorAll("div.timeline-item[data-l-type='visit']");
+    const vs = root.querySelectorAll("div.timeline-item[data-l-type='visit']");
     for (const v of vs) {
         const id = v.getAttribute("data-l-id");
         if (id == null) {
@@ -132,7 +133,7 @@ function rebuildNitroxData() {
         visits.push({ id, lat, lon });
     }
 
-    const accs = document.querySelectorAll("div.timeline-item[data-l-type='accommodations']");
+    const accs = root.querySelectorAll("div.timeline-item[data-l-type='accommodations']");
     for (const a of accs) {
         const id = a.getAttribute("data-l-id");
         if (id == null) {
@@ -164,10 +165,76 @@ function rebuildNitroxData() {
 
 class NitroxController {
     /**
+     * @param {Element} root
+     * @param {Element} mapElement
+     * @param {TransportationItem[]} transportations
+     * @param {VisitItem[]} visits
+     * @param {AccommodationsItem[]} accommodations
+     */
+    constructor(root, mapElement, transportations, visits, accommodations) {
+        this.root = root;
+        this.transportations = transportations;
+        this.visits = visits;
+        this.accommodations = accommodations;
+
+        /**
+         * @type {Record<string, maplibregl.LngLatBounds>}
+         */
+        this.bounds = {};
+
+        // @ts-ignore MapLibre expects an HTMLElement; the template supplies a div.
+        this.map = new maplibregl.Map({
+            container: mapElement,
+            style: "https://tile.openstreetmap.jp/styles/osm-bright-ja/style.json",
+            center: [139.781111, 35.553333],
+            zoom: 10,
+            maplibreLogo: true,
+        });
+
+        this.map.on("load", () => {
+            for (const t of transportations) {
+                if (t.track != null) {
+                    this.addGeoJson(t.id, t.track);
+                } else {
+                    this.addLine(t.id, t.lat1, t.lon1, t.lat2, t.lon2);
+                }
+            }
+            for (const v of visits) {
+                this.addPoint(v.id, v.lat, v.lon);
+            }
+            for (const a of accommodations) {
+                this.addPoint(a.id, a.lat, a.lon);
+            }
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    for (const e of entries) {
+                        if (e.isIntersecting) {
+                            this.activateTimelineItem(e.target);
+                        }
+                    }
+                },
+                {
+                    rootMargin: "-45% 0px -45% 0px",
+                },
+            );
+
+            const items = getTimelineItems(this.root);
+            for (const i of items) {
+                observer.observe(i);
+                i.addEventListener("click", () => {
+                    i.scrollIntoView({ behavior: "smooth", block: "center" });
+                    this.activateTimelineItem(i);
+                });
+            }
+        });
+    }
+
+    /**
      * @param {Element | null} element
      */
     activateTimelineItem(element) {
-        const items = getTimelineItems();
+        const items = getTimelineItems(this.root);
 
         for (const i of items) {
             i.classList.remove("active");
@@ -207,7 +274,7 @@ class NitroxController {
      * @param {string} id
      */
     activateTimelineItemById(id) {
-        const item = getTimelineItem(id);
+        const item = getTimelineItem(this.root, id);
 
         this.activateTimelineItem(item);
     }
@@ -401,77 +468,22 @@ class NitroxController {
         return this.accommodations.find((a) => a.id === id);
     }
 
-    /**
-     * @param {string} containerId
-     * @param {TransportationItem[]} transportations
-     * @param {VisitItem[]} visits
-     * @param {AccommodationsItem[]} accommodations
-     */
-    constructor(containerId, transportations, visits, accommodations) {
-        this.transportations = transportations;
-        this.visits = visits;
-        this.accommodations = accommodations;
-
-        /**
-         * @type {Record<string, maplibregl.LngLatBounds>}
-         */
-        this.bounds = {};
-
-        // @ts-ignore
-        this.map = new maplibregl.Map({
-            container: containerId,
-            style: "https://tile.openstreetmap.jp/styles/osm-bright-ja/style.json",
-            center: [139.781111, 35.553333],
-            zoom: 10,
-            maplibreLogo: true,
-        });
-
-        this.map.on("load", () => {
-            for (const t of transportations) {
-                if (t.track != null) {
-                    this.addGeoJson(t.id, t.track);
-                } else {
-                    this.addLine(t.id, t.lat1, t.lon1, t.lat2, t.lon2);
-                }
-            }
-            for (const v of visits) {
-                this.addPoint(v.id, v.lat, v.lon);
-            }
-            for (const a of accommodations) {
-                this.addPoint(a.id, a.lat, a.lon);
-            }
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    for (const e of entries) {
-                        if (e.isIntersecting) {
-                            this.activateTimelineItem(e.target);
-                        }
-                    }
-                },
-                {
-                    rootMargin: "-45% 0px -45% 0px",
-                },
-            );
-
-            const items = getTimelineItems();
-            for (const i of items) {
-                observer.observe(i);
-                i.addEventListener("click", () => {
-                    i.scrollIntoView({ behavior: "smooth", block: "center" });
-                    this.activateTimelineItem(i);
-                });
-            }
-        });
-    }
 }
 
 /**
  *
- * @param {string} containerId
+ * @param {Element | null} mapElement
  */
-export function initMap(containerId) {
-    const { transportations, visits, accommodations } = rebuildNitroxData();
+export function initMap(mapElement) {
+    if (mapElement == null) {
+        return;
+    }
 
-    const controller = new NitroxController(containerId, transportations, visits, accommodations);
+    const root = mapElement.closest(".nitrox");
+    if (root == null) {
+        return;
+    }
+
+    const { transportations, visits, accommodations } = rebuildNitroxData(root);
+    new NitroxController(root, mapElement, transportations, visits, accommodations);
 }

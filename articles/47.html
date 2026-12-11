@@ -92,8 +92,8 @@ oneworld Explorerは、ここで何回か話題にしてきた(<a href="./articl
 <p>なお、GPSデータは極力利用しましたが、飛行機とかだとどうしても抜ける部分があったり、都市だと地下鉄が多いのであまり記録できなかったりするのはちょっと難点ですね。（日本の旅行では基本地方に行くので、ここまでの記事でが気づいていませんでした）</p>
 </div></div>
   <div class="trip-content-grid">
-    <div class="map-frame gscrollbar-fixer" id="map-container">
-      <div id="trip-map"></div>
+    <div class="map-frame gscrollbar-fixer">
+      <div class="trip-map" id="trip-map-3"></div>
     </div>
     <div class="timeline-feed">
       <section class="timeline-section">
@@ -4110,7 +4110,7 @@ A333は初めてのような気がしないでもないです。</p>
   <script type="module">
     import { initMap } from "./js/maplibre.mjs";
 
-    initMap("trip-map");
+    initMap(document.getElementById("trip-map-3"));
   </script>
 </div></div>
       </article>

@@ -113,8 +113,8 @@
 <p>副次的な目的としては、天草で以前行けなかったところに行ってみたり(主に上天草のほう)、長距離フェリーである新門司～横須賀便に乗ってみようというそんな目的もあります。いつものよくばりセットですね。</p>
 </div></div>
   <div class="trip-content-grid">
-    <div class="map-frame gscrollbar-fixer" id="map-container">
-      <div id="trip-map"></div>
+    <div class="map-frame gscrollbar-fixer">
+      <div class="trip-map" id="trip-map-2"></div>
     </div>
     <div class="timeline-feed">
       <section class="timeline-section">
@@ -1603,7 +1603,7 @@
   <script type="module">
     import { initMap } from "./js/maplibre.mjs";
 
-    initMap("trip-map");
+    initMap(document.getElementById("trip-map-2"));
   </script>
 </div></div>
       </article>

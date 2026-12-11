@@ -1252,7 +1252,7 @@
       display: block;
     }
     .map-frame {
-      height: 350px;
+      height: 240px;
       border-radius: var(--radius-lg);
       border: 1px solid rgba(0, 0, 0, 0.05);
       background: var(--surface-color);
@@ -1275,7 +1275,7 @@
         z-index: -1;
       }
     }
-    #trip-map {
+    .trip-map {
       height: 100%;
       width: 100%;
       border-radius: calc(var(--radius-lg) - 1px);

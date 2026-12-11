@@ -80,8 +80,8 @@
 <p>そして、この記事としてはnitroxの旅行ログ機能を実装したので、それを最初に試すというものです。(当初はoneworld Explorerにするつもりでしたが、さすがに書く量が多いので、まずはこれから始めていこうと思います）</p>
 </div></div>
   <div class="trip-content-grid">
-    <div class="map-frame gscrollbar-fixer" id="map-container">
-      <div id="trip-map"></div>
+    <div class="map-frame gscrollbar-fixer">
+      <div class="trip-map" id="trip-map-1"></div>
     </div>
     <div class="timeline-feed">
       <section class="timeline-section">
@@ -572,7 +572,7 @@
   <script type="module">
     import { initMap } from "./js/maplibre.mjs";
 
-    initMap("trip-map");
+    initMap(document.getElementById("trip-map-1"));
   </script>
 </div></div>
       </article>
