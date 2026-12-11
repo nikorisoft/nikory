@@ -1254,16 +1254,32 @@
     .map-frame {
       height: 350px;
       border-radius: var(--radius-lg);
-      overflow: hidden;
       border: 1px solid rgba(0, 0, 0, 0.05);
       background: var(--surface-color);
-      position: relative;
-      margin-bottom: 40px;
+      position: sticky;
+      top: 0;
+      margin-bottom: 1rem;
       z-index: 10;
+      &::before {
+        content: "";
+        position: absolute;
+        top: -0.5rem;
+        bottom: -1rem;
+        left: 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background-color: #fff;
+        @media (prefers-color-scheme: dark) {
+          background-color: var(--color-gray-950);
+        }
+        z-index: -1;
+      }
     }
     #trip-map {
       height: 100%;
       width: 100%;
+      border-radius: calc(var(--radius-lg) - 1px);
+      overflow: hidden;
       z-index: 1;
     }
     .timeline-section h4 {
@@ -1439,6 +1455,9 @@
       margin-top: 1em;
     }
     @media (min-width: 1024px) {
+      width: 80vw;
+      max-width: none;
+      margin-inline: calc(50% - 40vw);
       .trip-content-grid {
         display: grid;
         grid-template-columns: 450px 1fr;
@@ -1450,6 +1469,9 @@
         top: 40px;
         height: calc(100vh - 80px);
         margin-bottom: 0;
+        &::before {
+          display: none;
+        }
       }
     }
     .hidden {
