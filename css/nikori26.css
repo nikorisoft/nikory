@@ -1358,6 +1358,7 @@
     }
     .card-contents {
       flex-grow: 1;
+      min-width: 0;
     }
     .card-icon {
       font-size: 2rem;
@@ -1387,9 +1388,9 @@
     }
     .route-viz {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
     }
     p {
       margin-bottom: 0;
@@ -1417,18 +1418,16 @@
     }
     .time-loc {
       display: flex;
-      flex-direction: column;
-    }
-    .time-loc:first-child {
-      align-items: start;
-    }
-    .time-loc:last-child {
-      align-items: end;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
     .time-loc {
       .point {
         font-size: 1.2rem;
         font-weight: 700;
+        overflow-wrap: anywhere;
       }
       .time {
         font-size: 0.9rem;
@@ -1463,6 +1462,22 @@
         grid-template-columns: 450px 1fr;
         gap: 30px;
         align-items: start;
+      }
+      .route-viz {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .time-loc {
+        flex-direction: column;
+        gap: 0;
+      }
+      .time-loc:first-child {
+        align-items: start;
+      }
+      .time-loc:last-child {
+        align-items: end;
       }
       .map-frame {
         position: sticky;
