@@ -23,7 +23,7 @@
         <nav>
           <ul class="flex space-x-4 text-sm font-medium">
             <li><a href="./index.html">Articles Index</a></li>
-            <li><a href="./articles/52.html">Latest Article</a></li>
+            <li><a href="./articles/53.html">Latest Article</a></li>
           </ul>
         </nav>
       </div>
@@ -129,7 +129,7 @@ sshで利用しようとしたのですが、前述のとおり、PuTTY-CACく�
 <pre><code>$ ykman piv generate-key 9a (public key file)
 Enter a management key [blank to use default key]:
 
-$ ykman piv generate-csr -s (common name) 9a (public key file) (csr file)
+$ ykman piv generate-csr <span class="hljs-attr">-s</span> (common name) 9a (public key file) (csr file)
 Enter PIN:</code></pre><p>これでできたCSRをCAに対して送って、証明書を発行してもらいます。その証明書をカードに書き込めば完了です。</p>
 <pre><code>$ ykman piv import-certificate 9a (certificate file)</code></pre><p>なお、別のCAを使わない場合には、<code>ykman piv generate-certificate</code>を使うと自己署名の証明書を発行することができます。</p>
 <p>次に、<a href="https://www.yubico.com/products/services-software/download/smart-card-drivers-tools/">smart cardのminidriver</a>をインストールすれば、Chrome等からクライアント証明書として利用可能になります。

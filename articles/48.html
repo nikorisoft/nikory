@@ -29,7 +29,7 @@
         <nav>
           <ul class="flex space-x-4 text-sm font-medium">
             <li><a href="./index.html">Articles Index</a></li>
-            <li><a href="./articles/52.html">Latest Article</a></li>
+            <li><a href="./articles/53.html">Latest Article</a></li>
           </ul>
         </nav>
       </div>
@@ -403,10 +403,10 @@ F#[-<span class="hljs-number">1</span>]<span class="hljs-number">64</span>!
                 <span class="hljs-type">int</span> offset = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(time - samplesRendered);
                 <span class="hljs-keyword">if</span> (event.type == MIDI_NOTE_ON) {
                     midiBuffer.<span class="hljs-built_in">addEvent</span>(
-                        MidiMessage::noteOn(event.channel, event.note, <span class="hljs-keyword">static_cast</span>&lt;uint8&gt;(event.velocity)), offset);
+                        MidiMessage::<span class="hljs-built_in">noteOn</span>(event.channel, event.note, <span class="hljs-keyword">static_cast</span>&lt;uint8&gt;(event.velocity)), offset);
                 } <span class="hljs-keyword">else</span> {
                     midiBuffer.<span class="hljs-built_in">addEvent</span>(
-                        MidiMessage::noteOff(event.channel, event.note, <span class="hljs-keyword">static_cast</span>&lt;uint8&gt;(event.velocity)), offset);
+                        MidiMessage::<span class="hljs-built_in">noteOff</span>(event.channel, event.note, <span class="hljs-keyword">static_cast</span>&lt;uint8&gt;(event.velocity)), offset);
                 }
             } <span class="hljs-keyword">else</span> {
                 <span class="hljs-keyword">break</span>;
